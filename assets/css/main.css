@@ -276,6 +276,75 @@ section {
   min-height: 44px;
 }
 
+.training-section {
+  padding: var(--spacing-md) 0;
+}
+
+.card-grid.training-options {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+.training-option {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.training-option-cta {
+  margin-top: auto;
+}
+
+.training-option .training-status {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.training-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.training-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.training-topics {
+  padding-left: 1.5rem;
+}
+
+.training-topics li {
+  margin-bottom: var(--spacing-sm);
+}
+
+.training-fundae,
+.training-contact {
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-light);
+  border-radius: 8px;
+  margin: var(--spacing-md) 0;
+}
+
+.training-fundae {
+  border-left: 4px solid var(--color-primary);
+}
+
+.training-contact {
+  text-align: center;
+}
+
+@media (min-width: 769px) {
+  .card-grid.training-options,
+  .training-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .section-hero {
   text-align: center;
   padding: var(--spacing-xl) 0;
