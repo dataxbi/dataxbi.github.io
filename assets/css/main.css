@@ -615,12 +615,6 @@ section {
   gap: 0.5rem 1rem;
 }
 
-.advent-footnote {
-  margin-top: var(--spacing-md);
-  color: var(--color-text-light);
-  font-size: var(--font-size-small);
-}
-
 .advent-promo-tree {
   flex: 0 0 5rem;
   width: 5rem;
