@@ -458,11 +458,8 @@ section {
   padding-bottom: var(--spacing-lg);
 }
 
-.advent-intro {
-  font-size: var(--font-size-large);
-}
-
 .advent-status {
+  font-size: var(--font-size-large);
   color: var(--color-text-light);
   margin-bottom: var(--spacing-md);
 }
