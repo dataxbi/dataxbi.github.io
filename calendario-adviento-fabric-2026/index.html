@@ -22,7 +22,10 @@ permalink: /calendario-adviento-fabric-2026/
     {% for item in site.data.calendario-fabric-2026 %}
     <details class="advent-door is-locked" data-advent-day="{{ item.day }}" data-advent-topic="{{ item.topic | escape }}">
       <summary class="advent-door-summary" aria-label="Casilla {{ item.day }} de diciembre">
-        <span class="advent-door-number" aria-hidden="true">{{ item.day }} DIC</span>
+        <span class="advent-door-header">
+          <span class="advent-door-tree" aria-hidden="true"></span>
+          <span class="advent-door-number" aria-hidden="true">{{ item.day }} DIC</span>
+        </span>
         <span class="advent-door-topic">{{ item.topic }}</span>
         <span class="advent-door-state" data-advent-door-state></span>
       </summary>

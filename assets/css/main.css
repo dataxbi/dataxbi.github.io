@@ -485,25 +485,50 @@ section {
 }
 
 .advent-door-summary {
-  position: relative;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(2.5rem, 1fr) auto;
   justify-items: center;
   align-items: center;
   gap: 0.5rem;
-  min-height: 13rem;
-  padding: 1.5rem 0.75rem 1.75rem;
+  min-height: 12.5rem;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-bg);
+  box-shadow: 0 2px 8px rgba(0, 77, 153, 0.08);
   cursor: pointer;
   list-style: none;
   text-align: center;
-  color: #ffffff;
+  color: var(--color-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.advent-door-summary::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0.25rem 0.25rem 0;
-  content: "";
+.advent-door-summary::-webkit-details-marker {
+  display: none;
+}
+
+.advent-door:not(.is-locked) .advent-door-summary:hover {
+  border-color: var(--advent-tree);
+  box-shadow: 0 4px 12px rgba(23, 107, 69, 0.14);
+}
+
+.advent-door-summary:focus-visible {
+  outline: 3px solid var(--advent-ornament);
+  outline-offset: 3px;
+}
+
+.advent-door-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.advent-door-tree {
+  display: block;
+  flex: 0 0 2.2rem;
+  width: 2.2rem;
+  height: 2.6rem;
   background-color: var(--advent-tree);
   clip-path: polygon(
     50% 0, 61% 15%, 55% 15%, 70% 31%, 64% 31%, 79% 47%,
@@ -511,20 +536,6 @@ section {
     42% 100%, 42% 82%, 0 82%, 21% 64%, 10% 64%, 29% 47%,
     21% 47%, 36% 31%, 30% 31%, 45% 15%, 39% 15%
   );
-}
-
-.advent-door-summary > * {
-  position: relative;
-  z-index: 1;
-}
-
-.advent-door-summary::-webkit-details-marker {
-  display: none;
-}
-
-.advent-door-summary:focus-visible {
-  outline: 3px solid var(--advent-ornament);
-  outline-offset: -0.25rem;
 }
 
 .advent-door-number {
@@ -541,20 +552,24 @@ section {
 }
 
 .advent-door-topic {
-  max-width: 75%;
+  max-width: 100%;
   font-weight: 700;
 }
 
 .advent-door-state {
   font-size: var(--font-size-small);
+  color: var(--advent-tree-dark);
+  font-weight: 600;
 }
 
 .advent-door.is-locked .advent-door-summary {
-  grid-template-rows: 1fr;
   cursor: not-allowed;
+  border-color: #d4d8d6;
+  background-color: #f8f9f8;
+  box-shadow: none;
 }
 
-.advent-door.is-locked .advent-door-summary::before {
+.advent-door.is-locked .advent-door-tree {
   background-color: var(--advent-locked);
 }
 
