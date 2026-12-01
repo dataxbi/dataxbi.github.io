@@ -2,6 +2,55 @@
 
 // Toggle menú móvil
 document.addEventListener('DOMContentLoaded', function() {
+  const adventCalendar = document.querySelector('[data-advent-calendar]');
+
+  if (adventCalendar) {
+    const dateParts = new Intl.DateTimeFormat('en', {
+      timeZone: 'Europe/Madrid',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    }).formatToParts(new Date());
+    const today = Object.fromEntries(dateParts.map(part => [part.type, Number(part.value)]));
+    const calendarYear = Number(adventCalendar.dataset.year);
+    let availableThrough = 0;
+
+    if (today.year > calendarYear || (today.year === calendarYear && today.month > 12)) {
+      availableThrough = 24;
+    } else if (today.year === calendarYear && today.month === 12) {
+      availableThrough = Math.min(today.day, 24);
+    }
+
+    const status = adventCalendar.querySelector('[data-advent-status]');
+
+    if (availableThrough === 0) {
+      status.textContent = 'Las casillas se abrirán a partir del 1 de diciembre de 2026 (hora de Madrid).';
+    } else if (availableThrough === 24) {
+      status.textContent = 'El calendario está completo: puedes abrir las 24 casillas.';
+    } else {
+      status.textContent = `Puedes abrir las casillas del 1 al ${availableThrough}. Cada día se habilita una nueva a medianoche, hora de Madrid.`;
+    }
+
+    adventCalendar.querySelectorAll('[data-advent-day]').forEach(door => {
+      const day = Number(door.dataset.adventDay);
+      const summary = door.querySelector('summary');
+      const state = door.querySelector('[data-advent-door-state]');
+
+      if (day > availableThrough) {
+        door.classList.add('is-locked');
+        door.removeAttribute('open');
+        summary.setAttribute('aria-disabled', 'true');
+        summary.tabIndex = -1;
+        state.textContent = `Disponible el ${day} de diciembre`;
+        summary.addEventListener('click', event => event.preventDefault());
+      } else {
+        state.textContent = day === availableThrough && availableThrough < 24
+          ? 'Disponible hoy'
+          : 'Disponible';
+      }
+    });
+  }
+
   const menuToggle = document.querySelector('.menu-toggle');
   const mainNav = document.querySelector('.main-nav');
   

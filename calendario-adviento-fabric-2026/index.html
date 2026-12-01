@@ -1,0 +1,49 @@
+---
+layout: page
+title: "Calendario de Adviento de Microsoft Fabric 2026"
+description: "24 novedades de Microsoft Fabric seleccionadas y verificadas en fuentes oficiales."
+permalink: /calendario-adviento-fabric-2026/
+---
+
+<section class="advent-calendar" data-advent-calendar data-year="2026">
+  <p class="advent-intro">
+    Propuesta inicial de 24 temas y novedades de Microsoft Fabric publicadas durante 2026.
+    Abre una casilla cada día; las anteriores seguirán disponibles.
+  </p>
+  <p class="advent-review">
+    Fuentes oficiales revisadas el {{ site.data.seguimiento-fabric-2026.last_reviewed_label }}.
+    La selección de temas queda pendiente de revisión; el registro está preparado para actualizarse cada mes.
+  </p>
+  <p class="advent-status" data-advent-status role="status" aria-live="polite">
+    El calendario se abre el 1 de diciembre de 2026.
+  </p>
+
+  <div class="advent-grid">
+    {% for item in site.data.calendario-fabric-2026 %}
+    <details class="advent-door" data-advent-day="{{ item.day }}">
+      <summary class="advent-door-summary">
+        <span class="advent-door-number">{{ item.day }}</span>
+        <span class="advent-door-topic">{{ item.topic }}</span>
+        <span class="advent-door-state" data-advent-door-state>Disponible</span>
+      </summary>
+      <div class="advent-door-content">
+        <p class="advent-update-meta">{{ item.month }} · {{ item.status }}</p>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.summary }}</p>
+        <div class="advent-links">
+          <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">
+            {{ item.source_title }}
+          </a>
+          <a href="{{ item.details_url }}" target="_blank" rel="noopener noreferrer">
+            Documentación oficial
+          </a>
+        </div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+
+  <p class="advent-footnote">
+    Las novedades y su estado se basan en las fuentes oficiales enlazadas; las funciones en versión preliminar pueden cambiar.
+  </p>
+</section>
