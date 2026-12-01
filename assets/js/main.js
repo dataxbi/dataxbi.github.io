@@ -5,50 +5,83 @@ document.addEventListener('DOMContentLoaded', function() {
   const adventCalendar = document.querySelector('[data-advent-calendar]');
 
   if (adventCalendar) {
-    const dateParts = new Intl.DateTimeFormat('en', {
+    const calendarYear = Number(adventCalendar.dataset.year);
+    const dateFormatter = new Intl.DateTimeFormat('en', {
       timeZone: 'Europe/Madrid',
       year: 'numeric',
       month: 'numeric',
       day: 'numeric'
-    }).formatToParts(new Date());
-    const today = Object.fromEntries(dateParts.map(part => [part.type, Number(part.value)]));
-    const calendarYear = Number(adventCalendar.dataset.year);
-    let availableThrough = 0;
-
-    if (today.year > calendarYear || (today.year === calendarYear && today.month > 12)) {
-      availableThrough = 24;
-    } else if (today.year === calendarYear && today.month === 12) {
-      availableThrough = Math.min(today.day, 24);
-    }
-
+    });
     const status = adventCalendar.querySelector('[data-advent-status]');
 
-    if (availableThrough === 0) {
-      status.textContent = 'Las casillas se abrirán a partir del 1 de diciembre de 2026 (hora de Madrid).';
-    } else if (availableThrough === 24) {
-      status.textContent = 'El calendario está completo: puedes abrir las 24 casillas.';
-    } else {
-      status.textContent = `Puedes abrir las casillas del 1 al ${availableThrough}. Cada día se habilita una nueva a medianoche, hora de Madrid.`;
+
+    function getAvailableThrough() {
+      const dateParts = dateFormatter.formatToParts(new Date());
+      const today = Object.fromEntries(dateParts.map(part => [part.type, Number(part.value)]));
+
+      if (today.year > calendarYear || (today.year === calendarYear && today.month > 12)) {
+        return 24;
+      }
+
+      if (today.year === calendarYear && today.month === 12) {
+        return Math.min(today.day, 24);
+      }
+
+      return 0;
     }
 
-    adventCalendar.querySelectorAll('[data-advent-day]').forEach(door => {
-      const day = Number(door.dataset.adventDay);
-      const summary = door.querySelector('summary');
-      const state = door.querySelector('[data-advent-door-state]');
+    function updateAdventDoors() {
+      const availableThrough = getAvailableThrough();
 
-      if (day > availableThrough) {
-        door.classList.add('is-locked');
-        door.removeAttribute('open');
-        summary.setAttribute('aria-disabled', 'true');
-        summary.tabIndex = -1;
-        state.textContent = `Disponible el ${day} de diciembre`;
-        summary.addEventListener('click', event => event.preventDefault());
+      if (availableThrough === 0) {
+        status.textContent = 'Las casillas se abrirán a partir del 1 de diciembre de 2026 (hora de Madrid).';
+      } else if (availableThrough === 24) {
+        status.textContent = 'El calendario está completo: puedes abrir las 24 casillas.';
       } else {
-        state.textContent = day === availableThrough && availableThrough < 24
-          ? 'Disponible hoy'
-          : 'Disponible';
+        status.textContent = `Puedes abrir las casillas del 1 al ${availableThrough}. Cada día se habilita una nueva a medianoche, hora de Madrid.`;
+      }
+
+      adventCalendar.querySelectorAll('[data-advent-day]').forEach(door => {
+        const day = Number(door.dataset.adventDay);
+        const summary = door.querySelector('summary');
+        const state = door.querySelector('[data-advent-door-state]');
+        const locked = day > availableThrough;
+
+        door.classList.toggle('is-locked', locked);
+
+        if (locked) {
+          door.removeAttribute('open');
+          summary.setAttribute('aria-disabled', 'true');
+          summary.tabIndex = -1;
+          summary.setAttribute('aria-label', `Casilla ${day} de diciembre`);
+          state.textContent = '';
+        } else {
+          summary.removeAttribute('aria-disabled');
+          summary.removeAttribute('tabindex');
+          summary.setAttribute(
+            'aria-label',
+            `Casilla ${day} de diciembre: ${door.dataset.adventTopic}`
+          );
+          state.textContent = day === availableThrough && availableThrough < 24
+            ? 'Abierta hoy'
+            : 'Abierta';
+        }
+      });
+    }
+
+    adventCalendar.addEventListener('click', event => {
+      const summary = event.target instanceof Element
+        ? event.target.closest('.advent-door-summary')
+        : null;
+      const door = summary && summary.closest('[data-advent-day]');
+
+      if (door && door.classList.contains('is-locked')) {
+        event.preventDefault();
       }
     });
+
+    updateAdventDoors();
+    window.setInterval(updateAdventDoors, 30_000);
   }
 
   const menuToggle = document.querySelector('.menu-toggle');

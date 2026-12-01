@@ -451,6 +451,10 @@ section {
 }
 
 .advent-calendar {
+  --advent-tree: #176b45;
+  --advent-tree-dark: #104c33;
+  --advent-ornament: #f2c65d;
+  --advent-locked: #c4c9c7;
   padding-bottom: var(--spacing-lg);
 }
 
@@ -476,26 +480,42 @@ section {
 
 .advent-door {
   align-self: start;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-bg);
-}
-
-.advent-door[open] {
-  border-color: var(--color-primary);
-  box-shadow: 0 3px 12px rgba(0, 77, 153, 0.12);
+  min-width: 0;
+  background: transparent;
 }
 
 .advent-door-summary {
+  position: relative;
   display: grid;
-  grid-template-columns: 2.5rem 1fr;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
   align-items: center;
-  gap: 0.25rem 0.75rem;
-  min-height: 5rem;
-  padding: var(--spacing-sm);
+  gap: 0.5rem;
+  min-height: 13rem;
+  padding: 1.5rem 0.75rem 1.75rem;
   cursor: pointer;
   list-style: none;
+  text-align: center;
+  color: #ffffff;
+}
+
+.advent-door-summary::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0.25rem 0.25rem 0;
+  content: "";
+  background-color: var(--advent-tree);
+  clip-path: polygon(
+    50% 0, 61% 15%, 55% 15%, 70% 31%, 64% 31%, 79% 47%,
+    71% 47%, 90% 64%, 79% 64%, 100% 82%, 58% 82%, 58% 100%,
+    42% 100%, 42% 82%, 0 82%, 21% 64%, 10% 64%, 29% 47%,
+    21% 47%, 36% 31%, 30% 31%, 45% 15%, 39% 15%
+  );
+}
+
+.advent-door-summary > * {
+  position: relative;
+  z-index: 1;
 }
 
 .advent-door-summary::-webkit-details-marker {
@@ -503,57 +523,78 @@ section {
 }
 
 .advent-door-summary:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: -3px;
+  outline: 3px solid var(--advent-ornament);
+  outline-offset: -0.25rem;
 }
 
 .advent-door-number {
-  grid-row: span 2;
   display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3.75rem;
+  height: 3.75rem;
   place-items: center;
   border-radius: 50%;
-  background-color: var(--color-primary);
-  color: white;
-  font-size: 1.25rem;
+  background-color: var(--advent-ornament);
+  color: #173a2b;
+  font-size: 0.75rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .advent-door-topic {
+  max-width: 75%;
   font-weight: 700;
 }
 
 .advent-door-state {
-  color: var(--color-text-light);
   font-size: var(--font-size-small);
 }
 
-.advent-door.is-locked {
-  background-color: var(--color-bg-light);
-}
-
 .advent-door.is-locked .advent-door-summary {
-  color: var(--color-text-light);
+  grid-template-rows: 1fr;
   cursor: not-allowed;
 }
 
+.advent-door.is-locked .advent-door-summary::before {
+  background-color: var(--advent-locked);
+}
+
 .advent-door.is-locked .advent-door-number {
-  background-color: #9ca3af;
+  background-color: #f1f2f1;
+  color: #515956;
+}
+
+.advent-door.is-locked .advent-door-topic,
+.advent-door.is-locked .advent-door-state,
+.advent-door.is-locked .advent-door-content {
+  display: none;
 }
 
 .advent-door-content {
-  padding: 0 var(--spacing-sm) var(--spacing-sm);
-  border-top: 1px solid var(--color-border);
+  margin: 0 0.5rem 0.75rem;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  box-shadow: 0 3px 12px rgba(0, 77, 153, 0.1);
 }
 
 .advent-door-content h2 {
-  margin-top: var(--spacing-sm);
+  margin-top: 0;
   font-size: 1.25rem;
 }
 
-.advent-update-meta {
+.advent-update + .advent-update {
   margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.advent-update h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.advent-update-meta {
   color: var(--color-text-light);
   font-size: var(--font-size-small);
 }
@@ -568,6 +609,19 @@ section {
   margin-top: var(--spacing-md);
   color: var(--color-text-light);
   font-size: var(--font-size-small);
+}
+
+.advent-promo-tree {
+  flex: 0 0 5rem;
+  width: 5rem;
+  height: 6rem;
+  background-color: var(--advent-tree, #176b45);
+  clip-path: polygon(
+    50% 0, 61% 15%, 55% 15%, 70% 31%, 64% 31%, 79% 47%,
+    71% 47%, 90% 64%, 79% 64%, 100% 82%, 58% 82%, 58% 100%,
+    42% 100%, 42% 82%, 0 82%, 21% 64%, 10% 64%, 29% 47%,
+    21% 47%, 36% 31%, 30% 31%, 45% 15%, 39% 15%
+  );
 }
 
 /* ============================================
@@ -1093,6 +1147,10 @@ section {
   .advent-promo-content {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .advent-promo-tree {
+    align-self: center;
   }
   
   .footer-content {

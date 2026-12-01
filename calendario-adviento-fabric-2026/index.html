@@ -7,12 +7,12 @@ permalink: /calendario-adviento-fabric-2026/
 
 <section class="advent-calendar" data-advent-calendar data-year="2026">
   <p class="advent-intro">
-    Propuesta inicial de 24 temas y novedades de Microsoft Fabric publicadas durante 2026.
-    Abre una casilla cada día; las anteriores seguirán disponibles.
+    24 temas únicos con novedades de Microsoft Fabric publicadas durante 2026.
+    Cada casilla reúne las novedades seleccionadas para su tema y sus fuentes oficiales.
   </p>
   <p class="advent-review">
     Fuentes oficiales revisadas el {{ site.data.seguimiento-fabric-2026.last_reviewed_label }}.
-    La selección de temas queda pendiente de revisión; el registro está preparado para actualizarse cada mes.
+    El registro de novedades está preparado para actualizarse cada mes.
   </p>
   <p class="advent-status" data-advent-status role="status" aria-live="polite">
     El calendario se abre el 1 de diciembre de 2026.
@@ -20,24 +20,29 @@ permalink: /calendario-adviento-fabric-2026/
 
   <div class="advent-grid">
     {% for item in site.data.calendario-fabric-2026 %}
-    <details class="advent-door" data-advent-day="{{ item.day }}">
-      <summary class="advent-door-summary">
-        <span class="advent-door-number">{{ item.day }}</span>
+    <details class="advent-door is-locked" data-advent-day="{{ item.day }}" data-advent-topic="{{ item.topic | escape }}">
+      <summary class="advent-door-summary" aria-label="Casilla {{ item.day }} de diciembre">
+        <span class="advent-door-number" aria-hidden="true">{{ item.day }} DIC</span>
         <span class="advent-door-topic">{{ item.topic }}</span>
-        <span class="advent-door-state" data-advent-door-state>Disponible</span>
+        <span class="advent-door-state" data-advent-door-state></span>
       </summary>
       <div class="advent-door-content">
-        <p class="advent-update-meta">{{ item.month }} · {{ item.status }}</p>
-        <h2>{{ item.title }}</h2>
-        <p>{{ item.summary }}</p>
-        <div class="advent-links">
-          <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">
-            {{ item.source_title }}
-          </a>
-          <a href="{{ item.details_url }}" target="_blank" rel="noopener noreferrer">
-            Documentación oficial
-          </a>
-        </div>
+        <h2>{{ item.topic }}</h2>
+        {% for update in item.updates %}
+        <article class="advent-update">
+          <p class="advent-update-meta">{{ update.month }} · {{ update.status }}</p>
+          <h3>{{ update.title }}</h3>
+          <p>{{ update.summary }}</p>
+          <div class="advent-links">
+            <a href="{{ update.source_url }}" target="_blank" rel="noopener noreferrer">
+              {{ update.source_title }}
+            </a>
+            <a href="{{ update.details_url }}" target="_blank" rel="noopener noreferrer">
+              Documentación oficial
+            </a>
+          </div>
+        </article>
+        {% endfor %}
       </div>
     </details>
     {% endfor %}
