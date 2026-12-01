@@ -6,14 +6,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (adventCalendar) {
     const calendarYear = Number(adventCalendar.dataset.year);
+    const previewAll = adventCalendar.dataset.previewAll === 'true';
     const dateFormatter = new Intl.DateTimeFormat('en', {
       timeZone: 'Europe/Madrid',
       year: 'numeric',
       month: 'numeric',
       day: 'numeric'
     });
-    const status = adventCalendar.querySelector('[data-advent-status]');
-
 
     function getAvailableThrough() {
       const dateParts = dateFormatter.formatToParts(new Date());
@@ -33,19 +32,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateAdventDoors() {
       const availableThrough = getAvailableThrough();
 
-      if (availableThrough === 0) {
-        status.textContent = 'Las casillas se abrirán a partir del 1 de diciembre de 2026 (hora de Madrid).';
-      } else if (availableThrough === 24) {
-        status.textContent = 'El calendario está completo: puedes abrir las 24 casillas.';
-      } else {
-        status.textContent = `Puedes abrir las casillas del 1 al ${availableThrough}. Cada día se habilita una nueva a medianoche, hora de Madrid.`;
-      }
-
       adventCalendar.querySelectorAll('[data-advent-day]').forEach(door => {
         const day = Number(door.dataset.adventDay);
         const summary = door.querySelector('summary');
         const state = door.querySelector('[data-advent-door-state]');
-        const locked = day > availableThrough;
+        const locked = !previewAll && day > availableThrough;
 
         door.classList.toggle('is-locked', locked);
 
@@ -62,9 +53,11 @@ document.addEventListener('DOMContentLoaded', function() {
             'aria-label',
             `Casilla ${day} de diciembre: ${door.dataset.adventTopic}`
           );
-          state.textContent = day === availableThrough && availableThrough < 24
-            ? 'Abierta hoy'
-            : 'Abierta';
+          state.textContent = day > availableThrough
+            ? ''
+            : day === availableThrough && availableThrough < 24
+              ? 'Abierta hoy'
+              : 'Abierta';
         }
       });
     }

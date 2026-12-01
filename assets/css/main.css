@@ -462,11 +462,6 @@ section {
   font-size: var(--font-size-large);
 }
 
-.advent-review {
-  color: var(--color-text-light);
-  font-size: var(--font-size-small);
-}
-
 .advent-status {
   color: var(--color-text-light);
   margin-bottom: var(--spacing-md);
@@ -526,9 +521,9 @@ section {
 
 .advent-door-tree {
   display: block;
-  flex: 0 0 2.2rem;
-  width: 2.2rem;
-  height: 2.6rem;
+  flex: 0 0 3.2rem;
+  width: 3.2rem;
+  height: 3.75rem;
   background-color: var(--advent-tree);
   clip-path: polygon(
     50% 0, 61% 15%, 55% 15%, 70% 31%, 64% 31%, 79% 47%,
