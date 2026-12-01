@@ -553,12 +553,12 @@
 - day: 24
   topic: "Fabric Apps"
   updates:
-    - title: "Modelos TypeScript y alojamiento integrado"
+    - title: "Fabric Apps y Rayfin en GA"
       month: "Noviembre 2026"
-      status: "Versión preliminar"
-      summary: "Los modelos TypeScript generan automáticamente esquemas y APIs GraphQL; Fabric Apps integra autenticación y alojamiento estático para la interfaz."
-      source_title: "Build and operate intelligent apps with Microsoft Fabric: new capabilities at Ignite"
-      source_url: "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/build-and-operate-intelligent-apps-with-microsoft-fabric-new-capabilities-at-ign/5423020"
+      status: "Disponible con carácter general (GA)"
+      summary: "Fabric Apps y Rayfin ya están disponibles con carácter general; permiten crear aplicaciones conectadas a Fabric con modelos TypeScript, APIs generadas, autenticación y hosting integrado."
+      source_title: "Fabric November 2026 Feature Summary"
+      source_url: "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311"
       details_url: "https://learn.microsoft.com/fabric/apps/overview"
     - title: "Funciones y conectores para las aplicaciones"
       month: "2026"
