@@ -222,7 +222,7 @@
       source_url: "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Advancing-the-Microsoft-Fabric-SQL-Query-Editor/ba-p/5364033"
       details_url: "https://learn.microsoft.com/fabric/data-warehouse/sql-query-editor"
 - day: 10
-  topic: "Bases de datos SQL en Fabric"
+  topic: "Bases de datos de Fabric"
   updates:
     - title: "Database Hub"
       month: "Noviembre 2026"
@@ -231,6 +231,13 @@
       source_title: "Novedades de Microsoft Fabric"
       source_url: "https://learn.microsoft.com/fabric/fundamentals/whats-new#generally-available-features"
       details_url: "https://learn.microsoft.com/fabric/database/hub/overview"
+    - title: "Fabric HorizonDB"
+      month: "Noviembre 2026"
+      status: "Versión preliminar"
+      summary: "HorizonDB ofrece PostgreSQL administrado con escalado de cómputo según la carga e integración analítica con Fabric mediante mirroring, consultas federadas y Copy Job."
+      source_title: "Fabric November 2026 Feature Summary"
+      source_url: "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311"
+      details_url: "https://learn.microsoft.com/fabric/database/horizondb/overview"
     - title: "Índices vectoriales y búsqueda vectorial"
       month: "Septiembre 2026"
       status: "Disponible con carácter general (GA)"
