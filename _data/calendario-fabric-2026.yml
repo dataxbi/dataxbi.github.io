@@ -505,6 +505,13 @@
       source_title: "Resumen de novedades de Fabric — julio de 2026"
       source_url: "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Fabric-July-2026-Feature-Summary/ba-p/5325823#toc-hId--281200875"
       details_url: "https://learn.microsoft.com/fabric/data-factory/refresh-materialized-lake-view-activity"
+    - title: "Ingesta de archivos desde OneLake"
+      month: "2026"
+      status: "Versión preliminar"
+      summary: "Las MLV pueden ingerir archivos CSV o Parquet desde OneLake directamente a tablas Delta gestionadas, con transformaciones y reglas de calidad opcionales."
+      source_title: "File data ingestion with Materialized Lake Views in Microsoft Fabric (Preview)"
+      source_url: "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/file-data-ingestion-with-materialized-lake-views-in-microsoft-fabric-preview/5367801"
+      details_url: "https://learn.microsoft.com/fabric/data-engineering/materialized-lake-views/create-materialized-lake-view"
 - day: 23
   topic: "Modelos semánticos"
   updates:
