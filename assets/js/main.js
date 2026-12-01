@@ -6,7 +6,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   if (adventCalendar) {
     const calendarYear = Number(adventCalendar.dataset.year);
-    const previewAll = adventCalendar.dataset.previewAll === 'true';
     const dateFormatter = new Intl.DateTimeFormat('en', {
       timeZone: 'Europe/Madrid',
       year: 'numeric',
@@ -14,11 +13,8 @@ document.addEventListener('DOMContentLoaded', function() {
       day: 'numeric'
     });
 
-    function getAvailableThrough() {
-      const dateParts = dateFormatter.formatToParts(new Date());
-      const today = Object.fromEntries(dateParts.map(part => [part.type, Number(part.value)]));
-
-      if (today.year > calendarYear || (today.year === calendarYear && today.month > 12)) {
+    function getAvailableThrough(today) {
+      if (today.year > calendarYear) {
         return 24;
       }
 
@@ -30,13 +26,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function updateAdventDoors() {
-      const availableThrough = getAvailableThrough();
+      const dateParts = dateFormatter.formatToParts(new Date());
+      const today = Object.fromEntries(dateParts.map(part => [part.type, Number(part.value)]));
+      const availableThrough = getAvailableThrough(today);
 
       adventCalendar.querySelectorAll('[data-advent-day]').forEach(door => {
         const day = Number(door.dataset.adventDay);
         const summary = door.querySelector('summary');
         const state = door.querySelector('[data-advent-door-state]');
-        const locked = !previewAll && day > availableThrough;
+        const locked = day > availableThrough;
 
         door.classList.toggle('is-locked', locked);
 
@@ -53,11 +51,9 @@ document.addEventListener('DOMContentLoaded', function() {
             'aria-label',
             `Casilla ${day} de diciembre: ${door.dataset.adventTopic}`
           );
-          state.textContent = day > availableThrough
-            ? ''
-            : day === availableThrough && availableThrough < 24
-              ? 'Abierta hoy'
-              : 'Abierta';
+          state.textContent = today.year === calendarYear && today.month === 12 && day === today.day
+            ? 'Abierta hoy'
+            : 'Abierta';
         }
       });
     }
@@ -75,6 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     updateAdventDoors();
     window.setInterval(updateAdventDoors, 30_000);
+    document.addEventListener('visibilitychange', updateAdventDoors);
   }
 
   const menuToggle = document.querySelector('.menu-toggle');
