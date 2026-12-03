@@ -987,6 +987,16 @@ section {
   color: inherit;
 }
 
+/* Bloques de código largos con scroll vertical.
+   En Markdown, añadir {: .scroll-code} en la línea siguiente al cierre ``` */
+.post-content .scroll-code pre,
+.page-content .content .scroll-code pre,
+.post-content pre.scroll-code,
+.page-content .content pre.scroll-code {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
 /* ============================================
    CTA
    ============================================ */
