@@ -962,7 +962,7 @@ section {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   padding: 1rem;
-  background-color: #f1f3f5;
+  background-color: #f6f8fa;
   border-radius: 4px;
   margin: var(--spacing-md) 0;
   border: 1px solid #dee2e6;
@@ -988,7 +988,8 @@ section {
 }
 
 /* Bloques de código largos con scroll vertical.
-   En Markdown, añadir {: .scroll-code} en la línea siguiente al cierre ``` */
+   En Markdown: añadir {: .scroll-code} en la línea siguiente al cierre ```
+   Con números de línea: envolver {% highlight %} en <div class="scroll-code" markdown="0"> */
 .post-content .scroll-code pre,
 .page-content .content .scroll-code pre,
 .post-content pre.scroll-code,
@@ -996,6 +997,128 @@ section {
   max-height: 480px;
   overflow-y: auto;
 }
+
+/* Bloques generados por la etiqueta Liquid {% highlight %} */
+.post-content figure.highlight,
+.page-content .content figure.highlight {
+  margin: var(--spacing-md) 0;
+}
+
+.post-content figure.highlight pre,
+.page-content .content figure.highlight pre {
+  margin: 0;
+}
+
+/* Tabla de números de línea de Rouge ({% highlight lang linenos %}) */
+.post-content table.rouge-table,
+.page-content .content table.rouge-table {
+  display: table;
+  width: auto;
+  margin: 0;
+  overflow: visible;
+  border: none;
+}
+
+.post-content .rouge-table td,
+.page-content .content .rouge-table td {
+  border: none;
+  padding: 0;
+  white-space: pre;
+}
+
+.post-content .rouge-table .gutter,
+.page-content .content .rouge-table .gutter {
+  padding-right: 0.75rem;
+  border-right: 1px solid #d0d7de;
+  color: #6e7781;
+  text-align: right;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.post-content .rouge-table .code,
+.page-content .content .rouge-table .code {
+  padding-left: 0.75rem;
+}
+
+.post-content .rouge-table pre,
+.page-content .content .rouge-table pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  max-height: none;
+  overflow: visible;
+}
+
+/* ============================================
+   Resaltado de sintaxis — Rouge, tema GitHub claro
+   Paleta: https://github.com/rouge-ruby/rouge (themes/github.rb)
+   ============================================ */
+
+.highlight {
+  color: #24292f;
+}
+
+/* Comentarios */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cd,
+.highlight .ch, .highlight .cs, .highlight .cp, .highlight .cpf,
+.highlight .gl, .highlight .gt {
+  color: #6e7781;
+}
+
+/* Palabras clave */
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp,
+.highlight .kr, .highlight .kt, .highlight .kv {
+  color: #cf222e;
+}
+
+/* Constantes, literales, números, operadores, variables y propiedades */
+.highlight .kc, .highlight .l, .highlight .ld,
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .il, .highlight .mo, .highlight .mx,
+.highlight .sb, .highlight .bp, .highlight .ne, .highlight .nl,
+.highlight .py, .highlight .nv, .highlight .vc, .highlight .vg,
+.highlight .vi, .highlight .vm, .highlight .o, .highlight .ow {
+  color: #0550ae;
+}
+
+/* Cadenas de texto */
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .dl,
+.highlight .sd, .highlight .s2, .highlight .se, .highlight .sh,
+.highlight .sx, .highlight .s1, .highlight .ss {
+  color: #0a3069;
+}
+
+/* Funciones y decoradores */
+.highlight .nd, .highlight .nf, .highlight .fm {
+  color: #8250df;
+}
+
+/* Clases, builtins, constantes y espacios de nombres */
+.highlight .nb, .highlight .nc, .highlight .no, .highlight .nn {
+  color: #953800;
+}
+
+/* Etiquetas, atributos y expresiones regulares */
+.highlight .nt, .highlight .na, .highlight .sr {
+  color: #116329;
+}
+
+/* Interpolación y entidades */
+.highlight .si, .highlight .ni {
+  color: #24292f;
+}
+
+/* Diff y elementos genéricos */
+.highlight .gd { color: #82071e; background-color: #ffebe9; }
+.highlight .gi { color: #116329; background-color: #dafbe1; }
+.highlight .gh, .highlight .gu { color: #0550ae; font-weight: bold; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: bold; }
+.highlight .ges { font-weight: bold; font-style: italic; }
+.highlight .gr { color: #f6f8fa; }
+.highlight .err { color: #f6f8fa; background-color: #82071e; }
 
 /* ============================================
    CTA
