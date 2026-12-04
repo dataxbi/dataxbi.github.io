@@ -14,6 +14,13 @@ Esta es la séptima entrega de la serie sobre *Fabric Apps* y en ella te explico
 
 <!--more-->
 
+Acceso rápido a los cuatro ejemplos:
+
+- [Hola Funciones](#hola-funciones)
+- [Hola secretos](#hola-secretos)
+- [Validar presupuesto](#validar-presupuesto)
+- [Conexión a un modelo semántico](#conexión-a-un-modelo-semántico)
+
 > Si aún no te has leído [las entradas anteriores de la serie](https://www.dataxbi.com/blog/tag/fabric-apps/?orden=asc), te animo a que lo hagas antes de continuar.
 
 Cuando inicié esta serie comenté que con las *Fabric Apps* tenemos libertad total en el *frontend*, mientras que en el *backend*, en Fabric, sólo podemos hacer lo que nos permita *Rayfin* a través de su configuración. Pero con la incorporación de las funciones se abre bastante el espectro de lo que podemos en el *backend*.
