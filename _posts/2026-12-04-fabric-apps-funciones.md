@@ -195,7 +195,7 @@ Y tiene un procedimiento almacenado donde se implementa la inserción de la soli
 ![La base de datos con sus tablas, vista y el procedimiento almacenado.](/assets/images/posts/2026-12-04-fabric-apps-funciones/dataxbi-fabric-apps-funciones-bd-externa-estructura.png)
 
 
-### Funcione que se conecta a la base de datos externa
+### Función que se conecta a la base de datos externa
 
 En la Fabric App se han creado 2 funciones:
 - getBudgetDemoData: Ejecuta las dos vistas T-SQL para devolver los datos actuales de los presupuestos y las solicitudes de compras.
